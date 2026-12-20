@@ -1,0 +1,27 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+    }
+    repositories {
+        maven { url = 'https://maven.parchmentmc.org' } // Add this line
+    }
+
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == 'org.spongepowered.mixin') {
+                useModule('org.spongepowered:mixingradle:0.7.+')
+            }
+        }
+    }
+
+}
+
+plugins {
+    id "org.gradle.toolchains.foojay-resolver-convention" version "0.7.0"
+
+}
+rootProject.name = 'taczui'
